@@ -12,6 +12,10 @@ submission never books twice.
   <img src="docs/screens/05a-confirmed.png" width="190" alt="Confirmed booking page">
 </p>
 
+**Demo video, narrated, at phone width:** [fix-point-walkthrough.mp4 on Google Drive](https://drive.google.com/file/d/1qiGlImcIezK_Hfx-7IGG6FiznHvpvXWP/view?usp=sharing). It shows a normal
+booking, someone else taking the time first, a lost reply retried safely, and reopening, cancelling and rebooking
+through the private link.
+
 All 19 screenshots (every state, phone and desktop) are in [`docs/screens/`](docs/screens). How it was tested, with
 command output, is in [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 

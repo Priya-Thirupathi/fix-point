@@ -9,6 +9,10 @@ All results below are from 7 December 2026. They come from a **fresh copy of the
 git, a newly generated `TOKEN_SECRET`, empty Docker volumes) on Linux with Docker Engine 28.1.1, unless a section
 says otherwise.
 
+On 8 December the pushed repository was cloned anonymously from GitHub and set up the same way (`.env` from
+`.env.example` with two generated secrets, empty volumes): first start ran `npm ci`, both migrations and the seed
+(6 open slots); typecheck clean, 50 Vitest and 17 Playwright tests passed.
+
 ---
 
 ## 1. Setup from a fresh clone
