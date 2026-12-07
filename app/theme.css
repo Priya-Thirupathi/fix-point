@@ -1,0 +1,9 @@
+/* Brand values. Every component reads these; to re-skin, change --accent and --font only. */
+:root {
+  --accent: #111111; /* primary buttons, selected states, progress */
+  --on-accent: #ffffff;
+  --bg: #ffffff;
+  --muted: #6b6b6b; /* secondary text, 5.3:1 on white */
+  --btn-radius: 999px;
+  --font: var(--font-inter), -apple-system, system-ui, sans-serif;
+}

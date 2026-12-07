@@ -1,0 +1,26 @@
+node_modules/
+.next/
+next-env.d.ts
+generated/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+test-results/
+# Demo-video tooling and its output: kept local, not part of the submission
+/demo/
+demo-output/
+playwright-report/
+blob-report/
+coverage/
+
+# Created by Next.js telemetry when it detects Docker (even with telemetry disabled)
+cache/
+
+# Local reference copies, not part of the submission: ROVE's assignment PDFs (their text, restated in the README)
+# and a saved claude.ai page of the designs (docs/screens/ has screenshots of the built app instead).
+/Fullstack New Assignmnet.pdf
+/ROVE Internal System.pdf
+/Repair Booking UI.html

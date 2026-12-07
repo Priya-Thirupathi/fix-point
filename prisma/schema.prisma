@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+// The connection URL lives in prisma.config.ts (Prisma 7).
+datasource db {
+  provider = "postgresql"
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model Service {
+  id          String    @id // "phone-diagnosis" | "laptop-diagnosis"
+  name        String
+  description String
+  pricePaise  Int
+  durationMin Int       @default(30)
+  bookings    Booking[]
+}
+
+// Slots don't belong to a service: there is one technician, so a slot holds one booking of either service.
+model Slot {
+  id       String    @id @default(cuid())
+  startsAt DateTime  @unique @db.Timestamptz(3)
+  endsAt   DateTime  @db.Timestamptz(3)
+  bookings Booking[]
+}
+
+model Booking {
+  id             String        @id @default(cuid()) // internal only, never used for access
+  reference      String        @unique // human-friendly, e.g. "FP-7Q2K"; display only, grants nothing
+  tokenHash      String        @unique // sha256(token), hex
+  idempotencyKey String        @unique
+  requestHash    String // sha256 of the normalized request body
+  status         BookingStatus @default(CONFIRMED)
+  customerName   String
+  customerEmail  String
+  pricePaise     Int // copied from Service at booking time
+  durationMin    Int
+  serviceId      String
+  slotId         String
+  service        Service       @relation(fields: [serviceId], references: [id])
+  slot           Slot          @relation(fields: [slotId], references: [id])
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  cancelledAt    DateTime?     @db.Timestamptz(3)
+
+  // "At most one CONFIRMED booking per slot" is a partial unique index, which Prisma's schema
+  // language can't express. It lives in migrations/*_active_booking_per_slot/migration.sql.
+  @@index([slotId])
+}

@@ -1,0 +1,2 @@
+# The dev image copies no project files: the source is bind-mounted at run time.
+*

@@ -1,0 +1,43 @@
+name: fixpoint
+
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      PGPORT: ${POSTGRES_PORT:?}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      args:
+        UID: ${HOST_UID:?}
+        GID: ${HOST_GID:?}
+    init: true
+    ports:
+      - "${APP_PORT:?}:3000"
+      - "127.0.0.1:${PLAYWRIGHT_UI_PORT:?}:9323" # local only: Playwright UI mode can run commands
+    volumes:
+      - .:/app
+    shm_size: 1gb
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:?}:${POSTGRES_PORT:?}/${POSTGRES_DB}
+      DATABASE_URL_TEST: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:?}:${POSTGRES_PORT:?}/${POSTGRES_DB}_test
+      TOKEN_SECRET: ${TOKEN_SECRET:?}
+      PRISMA_HIDE_UPDATE_MESSAGE: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
